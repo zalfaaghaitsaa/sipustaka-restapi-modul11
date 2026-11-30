@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Loan extends Model
+{
+    // user_id tidak dimasukkan: nanti diisi otomatis dari user yang login
+    protected $fillable = ['book_id', 'tanggal_pinjam', 'tanggal_kembali', 'status'];
+
+    public function book(): BelongsTo
+    {
+        return $this->belongsTo(Book::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}
